@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3498db" />
+    <meta
+      name="description"
+      content="Advanced geolocation tracking system for monitoring and optimizing energy usage in buildings"
+    />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <title>Geo-Tracker: AI-Powered Energy Optimization System</title>
+    
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+        line-height: 1.6;
+        color: #2c3e50;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+      }
+      
+      .app-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      
+      header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding: 2rem 0;
+        position: relative;
+      }
+      
+      .logo {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #3498db, #2c3e50);
+        border-radius: 50%;
+        box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+      }
+      
+      .logo svg {
+        width: 40px;
+        height: 40px;
+      }
+      
+      h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 1rem;
+        background: linear-gradient(90deg, #2c3e50, #3498db);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .tagline {
+        font-size: 1.2rem;
+        color: #7f8c8d;
+        font-weight: 400;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 4rem;
+        align-items: center;
+      }
+      
+      .hero-content {
+        padding-right: 1rem;
+      }
+      
+      .hero-text {
+        font-size: 1.1rem;
+        color: #34495e;
+        margin-bottom: 2rem;
+        line-height: 1.8;
+      }
+      
+      .hero-image {
+        background: linear-gradient(135deg, #3498db, #2c3e50);
+        border-radius: 12px;
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        box-shadow: 0 10px 30px rgba(52, 152, 219, 0.2);
+        overflow: hidden;
+        position: relative;
+      }
+      
+      .hero-image::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,224L48,213.3C96,203,192,181,288,160C384,139,480,117,576,122.7C672,128,768,160,864,170.7C960,181,1056,171,1152,165.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+        background-size: cover;
+      }
+      
+      .hero-image-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+      }
+      
+      .hero-image-content svg {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 1rem;
+      }
+      
+      .hero-image-text {
+        font-size: 1.2rem;
+        font-weight: 500;
+      }
+      
+      .features {
+        margin-bottom: 4rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #2c3e50;
+        text-align: center;
+        margin-bottom: 2rem;
+        position: relative;
+        padding-bottom: 0.5rem;
+      }
+      
+      .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, #3498db, #2ecc71);
+        border-radius: 3px;
+      }
+      
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+      
+      .feature-card {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-align: center;
+      }
+      
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      
+      .feature-icon {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        border-radius: 50%;
+        color: white;
+      }
+      
+      .feature-icon svg {
+        width: 30px;
+        height: 30px;
+      }
+      
+      .feature-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 1rem;
+      }
+      
+      .feature-description {
+        color: #7f8c8d;
+        font-size: 0.95rem;
+      }
+      
+      .cta-section {
+        text-align: center;
+        padding: 3rem 2rem;
+        background: linear-gradient(135deg, #3498db, #2c3e50);
+        border-radius: 12px;
+        color: white;
+        margin-bottom: 2rem;
+      }
+      
+      .cta-title {
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+      }
+      
+      .cta-button {
+        display: inline-block;
+        padding: 12px 30px;
+        background: white;
+        color: #3498db;
+        border: none;
+        border-radius: 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+      
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+      
+      footer {
+        text-align: center;
+        padding: 2rem 0;
+        color: #7f8c8d;
+        font-size: 0.9rem;
+        border-top: 1px solid #eaecef;
+        margin-top: 2rem;
+      }
+      
+      /* Responsive design */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        
+        .hero-content {
+          padding-right: 0;
+          text-align: center;
+        }
+        
+        h1 {
+          font-size: 2rem;
+        }
+      }
+      
+      @media (max-width: 600px) {
+        .app-container {
+          padding: 1.5rem;
+        }
+        
+        h1 {
+          font-size: 1.8rem;
+        }
+        
+        .tagline {
+          font-size: 1rem;
+        }
+        
+        .hero-text {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="app-container">
+        <header>
+          <div class="logo">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="white"/>
+              <path d="M12 11.5C13.3807 11.5 14.5 10.3807 14.5 9C14.5 7.61929 13.3807 6.5 12 6.5C10.6193 6.5 9.5 7.61929 9.5 9C9.5 10.3807 10.6193 11.5 12 11.5Z" fill="#3498db"/>
+            </svg>
+          </div>
+          <h1>Geo-Tracker: AI-Powered Energy Optimization</h1>
+          <p class="tagline">Intelligent building energy management through geolocation tracking and AI-driven models</p>
+        </header>
+        
+        <section class="hero">
+          <div class="hero-content">
+            <p class="hero-text">
+              Our advanced web application provides intelligent energy optimization for buildings using AI-driven models 
+              and real-time geolocation data. The system analyzes building parameters, occupancy patterns, and environmental 
+              factors to deliver optimized energy usage recommendations.
+            </p>
+            <p class="hero-text">
+              By leveraging machine learning and geolocation tracking, our solution helps reduce energy consumption, 
+              lower costs, and minimize environmental impact while maintaining comfort and functionality.
+            </p>
+          </div>
+          <div class="hero-image">
+            <div class="hero-image-content">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z" fill="white"/>
+              </svg>
+              <p class="hero-image-text">Real-time geolocation tracking for intelligent energy management</p>
+            </div>
+          </div>
+        </section>
+        
+        <section class="features">
+          <h2 class="section-title">Key Features</h2>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="white"/>
+                  <path d="M12 11.5C13.3807 11.5 14.5 10.3807 14.5 9C14.5 7.61929 13.3807 6.5 12 6.5C10.6193 6.5 9.5 7.61929 9.5 9C9.5 10.3807 10.6193 11.5 12 11.5Z" fill="#3498db"/>
+                </svg>
+              </div>
+              <h3 class="feature-title">Geolocation Tracking</h3>
+              <p class="feature-description">
+                Monitor building occupancy and movement patterns in real-time to optimize energy usage based on actual needs.
+              </p>
+            </div>
+            
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="white"/>
+                  <path d="M12 11.5C13.3807 11.5 14.5 10.3807 14.5 9C14.5 7.61929 13.3807 6.5 12 6.5C10.6193 6.5 9.5 7.61929 9.5 9C9.5 10.3807 10.6193 11.5 12 11.5Z" fill="#3498db"/>
+                </svg>
+              </div>
+              <h3 class="feature-title">AI-Powered Predictions</h3>
+              <p class="feature-description">
+                Advanced machine learning models analyze data to predict energy needs and optimize consumption patterns.
+              </p>
+            </div>
+            
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="white"/>
+                  <path d="M12 11.5C13.3807 11.5 14.5 10.3807 14.5 9C14.5 7.61929 13.3807 6.5 12 6.5C10.6193 6.5 9.5 7.61929 9.5 9C9.5 10.3807 10.6193 11.5 12 11.5Z" fill="#3498db"/>
+                </svg>
+              </div>
+              <h3 class="feature-title">Building Parameter Analysis</h3>
+              <p class="feature-description">
+                Input and analyze various building parameters to create customized energy optimization strategies.
+              </p>
+            </div>
+          </div>
+        </section>
+        
+        <section class="cta-section">
+          <h2 class="cta-title">Ready to optimize your building's energy usage?</h2>
+          <button class="cta-button">Get Started Today</button>
+        </section>
+      </div>
+      
+      <footer>
+        <p>&copy; 2023 Geo-Tracker Energy Optimization System. All rights reserved.</p>
+      </footer>
+    </div>
+  </body>
+</html>
